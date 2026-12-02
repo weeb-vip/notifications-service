@@ -208,6 +208,8 @@ github.com/weeb-vip/go-metrics-lib v1.0.3 h1:KF34m82kk0iCO4h96iO0BMGOdFe9bdtETbp
 github.com/weeb-vip/go-metrics-lib v1.0.3/go.mod h1:GfbeDVrJrFheOFTqppj7Rnoqa9HwFazZ0EKdiUZlE64=
 github.com/weeb-vip/go-tracing-lib v1.0.0 h1:COKIibl1r+NR1O5O7JmNHIKgrlRra1hFrgSTL1G57TM=
 github.com/weeb-vip/go-tracing-lib v1.0.0/go.mod h1:5l31B3qvY2ZybDZONAkBM8/FSmJiKGyDr+cewkiTFCE=
+github.com/weeb-vip/go-tracing-lib v1.0.1 h1:r+rkipRiGC94wf/56+REXSkKJPRyco4K1jnjYNz47Og=
+github.com/weeb-vip/go-tracing-lib v1.0.1/go.mod h1:5l31B3qvY2ZybDZONAkBM8/FSmJiKGyDr+cewkiTFCE=
 github.com/xrash/smetrics v0.0.0-20240521201337-686a1a2994c1 h1:gEOO8jv9F4OT7lGCjxCBTO/36wtF6j2nSip77qHd4x4=
 github.com/xrash/smetrics v0.0.0-20240521201337-686a1a2994c1/go.mod h1:Ohn+xnUBiLI6FVj/9LpzZWtj1/D6lUovWYBkxHVV3aM=
 github.com/yuin/goldmark v1.3.5/go.mod h1:mwnBkeHKe2W/ZEtQ+71ViKU8L12m81fl3OWwC1Zlc8k=
