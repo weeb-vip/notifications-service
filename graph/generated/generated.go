@@ -46,6 +46,7 @@ type ResolverRoot interface {
 
 type DirectiveRoot struct {
 	Authenticated func(ctx context.Context, obj any, next graphql.Resolver) (res any, err error)
+	HasRole       func(ctx context.Context, obj any, next graphql.Resolver, role string) (res any, err error)
 	Scoped        func(ctx context.Context, obj any, next graphql.Resolver, scope string) (res any, err error)
 }
 
@@ -705,7 +706,12 @@ directive @goTag(
 ensures a user is logged in to access a particular field
 """
 directive @scoped(scope: String!) on FIELD_DEFINITION | ENUM_VALUE
-directive @Authenticated on FIELD_DEFINITION`, BuiltIn: false},
+directive @Authenticated on FIELD_DEFINITION
+"""
+restricts a field to users whose verified token carries the given role (e.g. "admin")
+"""
+directive @hasRole(role: String!) on FIELD_DEFINITION
+`, BuiltIn: false},
 	{Name: "../scalars.graphqls", Input: `# lint-disable defined-types-are-used
 "RFC3339 formatted DateTime"
 scalar Time
@@ -903,6 +909,17 @@ var parsedSchema = gqlparser.MustLoadSchema(sources...)
 // endregion ************************** generated!.gotpl **************************
 
 // region    ***************************** args.gotpl *****************************
+
+func (ec *executionContext) dir_hasRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "role", ec.unmarshalNString2string)
+	if err != nil {
+		return nil, err
+	}
+	args["role"] = arg0
+	return args, nil
+}
 
 func (ec *executionContext) dir_scoped_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error

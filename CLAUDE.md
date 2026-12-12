@@ -30,6 +30,7 @@ It stores only ids. `actor`, `anime` and `work` are resolved by user-service and
 
 ## Layout
 - `graph/` schema and generated code; `internal/resolvers` maps services to the schema
+- Auth: `@Authenticated` needs a signed-in user; `@hasRole(role: "admin")` on a field restricts it to users whose gateway-set `x-user-roles` header carries that role (UNAUTHORIZED without a user, FORBIDDEN without the role); implemented in `internal/directives/hasrole.go`.
 - `internal/db/repositories/{activities,notifications}` - storage
 - `internal/services/feed` - ingest and fan-out; `internal/services/notifications` - inbox, preferences, delivery requests
 - `internal/consumers` - ep/v2 NATS processors with retry and dead-letter subjects (`<subject>-retry`, `<subject>-dlq`)
